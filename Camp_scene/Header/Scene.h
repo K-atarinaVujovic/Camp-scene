@@ -1,8 +1,15 @@
 #ifndef SCENE_H
 #define SCENE_H
 
-#include <glad/glad.h>
+#include <GL/glew.h>
 #include <GLFW/glfw3.h>
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
+
+#include "../Header/SpriteRenderer.h"
+#include "../Header/ResourceManager.h"
+//#include "../Header/Shader.h"
 
 // Represents the current state of the game
 //enum GameState {
@@ -22,6 +29,10 @@ public:
     void ProcessInput(float dt);
     void Update(float dt);
     void Render();
+
+private:
+    void initShaders();
+    void initTextures();
 };
 
 #endif

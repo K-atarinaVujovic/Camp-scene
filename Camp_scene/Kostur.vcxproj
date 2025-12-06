@@ -126,6 +126,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Source\Main.cpp" />
+    <ClCompile Include="Source\ResourceManager.cpp" />
     <ClCompile Include="Source\Scene.cpp" />
     <ClCompile Include="Source\Shader.cpp" />
     <ClCompile Include="Source\SpriteRenderer.cpp" />
@@ -133,6 +134,7 @@
     <ClCompile Include="Source\Util.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Header\ResourceManager.h" />
     <ClInclude Include="Header\Scene.h" />
     <ClInclude Include="Header\Shader.h" />
     <ClInclude Include="Header\SpriteRenderer.h" />

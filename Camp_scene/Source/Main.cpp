@@ -2,19 +2,13 @@
 #include <GLFW/glfw3.h>
 
 #include "../Header/Util.h"
-#include "../Header/Shader.h"
-#include "../Header/Texture.h"
-#include "../Header/SpriteRenderer.h"
+#include "../Header/Scene.h"
 #include <glm/glm.hpp>
-
-const char* basicVertPath = "Shaders/basic.vert";
-const char* basicFragPath = "Shaders/basic.frag";
-const char* ntpPath = "Resources/Textures/ntp.jpg";
-
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
 const int screenWidth = 800;
 const int screenHeight = 800;
 
-// Main fajl funkcija sa osnovnim komponentama OpenGL programa
 int main()
 {
     // Window init
@@ -30,16 +24,9 @@ int main()
     // Init glew
     if (glewInit() != GLEW_OK) return endProgram("GLEW nije uspeo da se inicijalizuje.");
 
-    Shader ntp;
-    ntp.Compile(basicVertPath, basicFragPath);
-    Texture ntpTex;
-    ntpTex.Generate(ntpPath);
-    SpriteRenderer spriteRenderer(ntp);
-
-    ntp.Use();
-    glm::mat4 projection = glm::ortho(0.0f, static_cast<float>(screenWidth),
-        0.0f, static_cast<float>(screenHeight), -1.0f, 1.0f);
-    ntp.SetMatrix4("projection", projection);
+    // Init Scene
+    Scene scene(screenWidth, screenHeight);
+    scene.Init();
 
     // Using alpha channel
     glEnable(GL_BLEND);
@@ -53,7 +40,7 @@ int main()
     {
         glClear(GL_COLOR_BUFFER_BIT);
 
-        spriteRenderer.DrawSprite(ntpTex, glm::vec2(200.0f, 200.0f), glm::vec2(100.0f, 100.0f));
+        scene.Render();
         glfwSwapBuffers(window);
         glfwPollEvents();
     }
