@@ -9,6 +9,19 @@
 const int screenWidth = 800;
 const int screenHeight = 800;
 
+bool Keys[1024]; // or in your Scene
+
+void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods)
+{
+    if(key >= 0 && key < 1024)
+    {
+        if(action == GLFW_PRESS)
+            Keys[key] = true;
+        else if(action == GLFW_RELEASE)
+            Keys[key] = false;
+    }
+}
+
 int main()
 {
     // Window init
@@ -21,11 +34,13 @@ int main()
     if (window == NULL) return endProgram("Prozor nije uspeo da se kreira.");
     glfwMakeContextCurrent(window);
 
+    glfwSetKeyCallback(window, key_callback);
+
     // Init glew
     if (glewInit() != GLEW_OK) return endProgram("GLEW nije uspeo da se inicijalizuje.");
 
     // Init Scene
-    Scene scene(screenWidth, screenHeight);
+    Scene scene(screenWidth, screenHeight, Keys);
     scene.Init();
 
     // Using alpha channel
@@ -35,11 +50,24 @@ int main()
     // Background
     glClearColor(0.2f, 0.8f, 0.6f, 1.0f);
 
+    float lastTime = -1;
+
     // Loop
     while (!glfwWindowShouldClose(window))
     {
         glClear(GL_COLOR_BUFFER_BIT);
 
+        float currentTime = glfwGetTime();
+        float dt;
+        if (currentTime > lastTime) {
+            dt = currentTime - lastTime;
+        }
+        else {
+            dt = 0;
+        }
+        lastTime = currentTime;
+
+        scene.ProcessInput(dt);
         scene.Render();
         glfwSwapBuffers(window);
         glfwPollEvents();

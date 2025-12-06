@@ -9,21 +9,18 @@
 
 #include "../Header/SpriteRenderer.h"
 #include "../Header/ResourceManager.h"
-//#include "../Header/Shader.h"
+#include "../Header/SceneObject.h"
+#include "../Header/BirdObject.h"
 
-// Represents the current state of the game
-//enum GameState {
-//    GAME_ACTIVE,
-//    GAME_MENU,
-//    GAME_WIN
-//};
+enum SceneState {
+};
 
 class Scene
 {
 public:
-    bool Keys[1024];
+    bool *Keys;
     unsigned int Width, Height;
-    Scene(unsigned int width, unsigned int height);
+    Scene(unsigned int width, unsigned int height, bool keys[]);
     ~Scene();
     void Init();
     void ProcessInput(float dt);
@@ -33,6 +30,7 @@ public:
 private:
     void initShaders();
     void initTextures();
+    void initObjects();
 };
 
 #endif

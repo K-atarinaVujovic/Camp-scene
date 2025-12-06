@@ -10,7 +10,9 @@ const char* ntpPath = "Resources/Textures/ntp.jpg";
 std::string basicShader = "basicShader";
 std::string ntpTex = "ntpTex";
 
-Scene::Scene(unsigned int width, unsigned int height) : Keys(), Width(width), Height(height){
+BirdObject *Bird;
+
+Scene::Scene(unsigned int width, unsigned int height, bool keys[]) : Keys(keys), Width(width), Height(height) {
 
 }
 
@@ -22,11 +24,30 @@ void Scene::Init() {
 	initShaders();
 	Renderer = new SpriteRenderer(ResourceManager::GetShader(basicShader));
 	initTextures();
+	initObjects();
 }
 
 void Scene::Render() {
-	Renderer->DrawSprite(ResourceManager::GetTexture(ntpTex), glm::vec2(200.0f), glm::vec2(200.0f, 200.0f));
-	Renderer->DrawSprite(ResourceManager::GetTexture(ntpTex), glm::vec2(600.0f), glm::vec2(200.0f, 200.0f));
+	Bird->Draw(*Renderer);
+}
+
+void Scene::ProcessInput(float dt) {
+	if (this->Keys[GLFW_KEY_UP]) {
+		Bird->MoveUp(dt);
+	}
+	if (this->Keys[GLFW_KEY_DOWN]) {
+		Bird->MoveDown(dt);
+	}
+	if (this->Keys[GLFW_KEY_LEFT]) {
+		Bird->MoveLeft(dt);
+	}
+	if (this->Keys[GLFW_KEY_RIGHT]) {
+		Bird->MoveRight(dt);
+	}
+}
+
+void Scene::Update(float dt) {
+
 }
 
 void Scene::initShaders() {
@@ -39,4 +60,11 @@ void Scene::initShaders() {
 
 void Scene::initTextures() {
 	ResourceManager::LoadTexture(ntpPath, true, ntpTex);
+}
+
+void Scene::initObjects() {
+	glm::vec2 birdPosition = glm::vec2(200.f);
+	glm::vec2 birdSize = glm::vec2(100.0f);
+	float birdVelocity = 50.0f;
+	Bird = new BirdObject(birdPosition, birdSize, birdVelocity, ResourceManager::GetTexture(ntpTex));
 }

@@ -125,17 +125,21 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Source\BirdObject.cpp" />
     <ClCompile Include="Source\Main.cpp" />
     <ClCompile Include="Source\ResourceManager.cpp" />
     <ClCompile Include="Source\Scene.cpp" />
+    <ClCompile Include="Source\SceneObject.cpp" />
     <ClCompile Include="Source\Shader.cpp" />
     <ClCompile Include="Source\SpriteRenderer.cpp" />
     <ClCompile Include="Source\Texture.cpp" />
     <ClCompile Include="Source\Util.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Header\BirdObject.h" />
     <ClInclude Include="Header\ResourceManager.h" />
     <ClInclude Include="Header\Scene.h" />
+    <ClInclude Include="Header\SceneObject.h" />
     <ClInclude Include="Header\Shader.h" />
     <ClInclude Include="Header\SpriteRenderer.h" />
     <ClInclude Include="Header\stb_image.h" />
