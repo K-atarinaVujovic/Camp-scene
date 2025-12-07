@@ -6,8 +6,6 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
-const int screenWidth = 800;
-const int screenHeight = 800;
 
 bool Keys[1024]; // or in your Scene
 
@@ -30,7 +28,16 @@ int main()
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-    GLFWwindow* window = glfwCreateWindow(screenWidth, screenHeight, "Kostur", NULL, NULL);
+    int screenWidth;
+    int screenHeight;
+
+    // Fullscreen info
+    GLFWmonitor* monitor = glfwGetPrimaryMonitor();
+    const GLFWvidmode* mode = glfwGetVideoMode(monitor);
+    screenWidth = mode->width;
+    screenHeight = mode->height;
+
+    GLFWwindow* window = glfwCreateWindow(screenWidth, screenHeight, "Camp_scene", monitor, NULL);
     if (window == NULL) return endProgram("Prozor nije uspeo da se kreira.");
     glfwMakeContextCurrent(window);
 
@@ -55,6 +62,11 @@ int main()
     // Loop
     while (!glfwWindowShouldClose(window))
     {
+        if (Keys[GLFW_KEY_ESCAPE]) {
+            glfwTerminate();
+            return 0;
+        }
+
         glClear(GL_COLOR_BUFFER_BIT);
 
         float currentTime = glfwGetTime();

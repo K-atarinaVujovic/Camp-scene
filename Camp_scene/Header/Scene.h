@@ -34,6 +34,7 @@ private:
     void initShaders();
     void initTextures();
     void initObjects();
+    void initBackgrounds();
     bool checkCollision(SceneObject& bird, SceneObject& so);
 };
 

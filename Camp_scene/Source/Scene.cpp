@@ -25,13 +25,8 @@ void Scene::Init() {
 	initShaders();
 	Renderer = new SpriteRenderer(ResourceManager::GetShader(basicShader));
 	initTextures();
+	initBackgrounds();
 	initObjects();
-	std::cout << "Bird bottom left: " << Bird->Position.x << ", " << Bird->Position.y << std::endl;
-	std::cout << "Bird top right: " << Bird->Position.x + Bird->Size.x << ", " << Bird->Position.y + Bird->Size.y << std::endl;
-	std::cout << "Something bottom left: " << something->Position.x << ", " << something->Position.y << std::endl;
-	std::cout << "Something top right: " << something->Position.x + something->Size.x << ", " << something->Position.y + something->Size.y << std::endl;
-	std::cout << std::endl << std::endl;
-
 }
 
 void Scene::Render() {
@@ -55,12 +50,6 @@ void Scene::ProcessInput(float dt) {
 	if (this->Keys[GLFW_KEY_SPACE]) {
 		Bird->Jump();
 	}
-	//std::cout << "Bird Y = " << Bird->Position.y << std::endl;
-	std::cout << "Bird bottom left: " << Bird->Position.x << ", " << Bird->Position.y << std::endl;
-	std::cout << "Bird top right: " << Bird->Position.x + Bird->Size.x << ", " << Bird->Position.y + Bird->Size.y << std::endl;
-	std::cout << "Something bottom left: " << something->Position.x << ", " << something->Position.y << std::endl;
-	std::cout << "Something top right: " << something->Position.x + something->Size.x << ", " << something->Position.y + something->Size.y << std::endl;
-	std::cout << std::endl << std::endl;
 }
 
 void Scene::Update(float dt) {
@@ -102,4 +91,8 @@ void Scene::initObjects() {
 	float somethingVelocity = 0.0f;
 	something = new SceneObject(somethingPosition, somethingSize, ResourceManager::GetTexture(ntpTex), somethingVelocity);
 	Obstacles.push_back(something);
+}
+
+void Scene::initBackgrounds() {
+	/*Renderer->DrawSprite(ResourceManager::GetTexture(ntpTex), glm::vec2(0.0f), glm::vec2())*/
 }
