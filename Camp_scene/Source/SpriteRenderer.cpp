@@ -9,6 +9,8 @@ SpriteRenderer::~SpriteRenderer() {
 	glDeleteVertexArrays(1, &this->quadVAO);
 }
 
+
+// TODO: layer textures
 void SpriteRenderer::DrawSprite(Texture& texture, glm::vec2 position, glm::vec2 size, float rotate, glm::vec3 color, bool repeat) {
 	this->shader.Use();
 	glm::mat4 model = glm::mat4(1.0f);

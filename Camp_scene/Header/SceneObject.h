@@ -18,7 +18,6 @@ public:
     bool IsSolid;
     bool Destroyed;
     Texture Sprite;
-    // constructor(s)
     SceneObject();
     SceneObject(glm::vec2 pos, glm::vec2 size, Texture sprite, float velocity = 0, glm::vec3 color = glm::vec3(1.0f));
     virtual void Draw(SpriteRenderer& renderer);

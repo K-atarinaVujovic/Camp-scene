@@ -68,6 +68,8 @@ int main()
         lastTime = currentTime;
 
         scene.ProcessInput(dt);
+        scene.DoCollisions();
+        scene.Update(dt);
         scene.Render();
         glfwSwapBuffers(window);
         glfwPollEvents();

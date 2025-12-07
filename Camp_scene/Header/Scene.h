@@ -6,6 +6,7 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#include <vector>
 
 #include "../Header/SpriteRenderer.h"
 #include "../Header/ResourceManager.h"
@@ -18,6 +19,7 @@ enum SceneState {
 class Scene
 {
 public:
+    std::vector<SceneObject*> Obstacles;
     bool *Keys;
     unsigned int Width, Height;
     Scene(unsigned int width, unsigned int height, bool keys[]);
@@ -26,11 +28,13 @@ public:
     void ProcessInput(float dt);
     void Update(float dt);
     void Render();
+    void DoCollisions();
 
 private:
     void initShaders();
     void initTextures();
     void initObjects();
+    bool checkCollision(SceneObject& bird, SceneObject& so);
 };
 
 #endif

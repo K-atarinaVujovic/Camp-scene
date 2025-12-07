@@ -1,5 +1,14 @@
 #include "../Header/BirdObject.h"
 
+// Both textures here?
+
+bool IsJumping = false;
+float JumpVelocity = 0.0f;
+float Gravity = -500.0f;
+float GroundY = 0.0f;
+float JumpStrength = 300.0f;
+
+
 
 BirdObject::BirdObject()
     : SceneObject(){
@@ -9,35 +18,85 @@ BirdObject::BirdObject(glm::vec2 pos, glm::vec2 size, float velocity, Texture sp
     : SceneObject(pos, size, sprite, velocity) {
 }
 
-glm::vec2 BirdObject::MoveUp(float dt, bool canMove) {
-    if (canMove) {
-        float velocity = this->Velocity * dt;
-        this->Position.y += velocity;
+glm::vec2 BirdObject::MoveUp(float dt, std::vector<SceneObject*>& obstacles) {
+    glm::vec2 newPos = this->Position;
+    newPos.y += this->Velocity * dt;
+
+    for (auto& obj : obstacles) {
+        if (checkCollision(*obj, newPos)) {
+            return this->Position;
+        }
     }
 
+    this->Position = newPos;
     return this->Position;
 }
-glm::vec2 BirdObject::MoveDown(float dt, bool canMove) {
-    if (canMove) {
-        float velocity = this->Velocity * dt;
-        this->Position.y -= velocity;
+
+glm::vec2 BirdObject::MoveDown(float dt, std::vector<SceneObject*>& obstacles) {
+    glm::vec2 newPos = this->Position;
+    newPos.y -= this->Velocity * dt;
+
+    for (auto& obj : obstacles) {
+        if (checkCollision(*obj, newPos)) {
+            return this->Position;
+        }
     }
 
+    this->Position = newPos;
     return this->Position;
 }
-glm::vec2 BirdObject::MoveLeft(float dt, bool canMove) {
-    if (canMove) {
-        float velocity = this->Velocity * dt;
-        this->Position.x -= velocity;
+
+glm::vec2 BirdObject::MoveLeft(float dt, std::vector<SceneObject*>& obstacles) {
+    glm::vec2 newPos = this->Position;
+    newPos.x -= this->Velocity * dt;
+
+    for (auto& obj : obstacles) {
+        if (checkCollision(*obj, newPos)) {
+            return this->Position;
+        }
     }
 
+    this->Position = newPos;
     return this->Position;
 }
-glm::vec2 BirdObject::MoveRight(float dt, bool canMove) {
-    if (canMove) {
-        float velocity = this->Velocity * dt;
-        this->Position.x += velocity;
+
+glm::vec2 BirdObject::MoveRight(float dt, std::vector<SceneObject*>& obstacles) {
+    glm::vec2 newPos = this->Position;
+    newPos.x += this->Velocity * dt;
+
+    for (auto& obj : obstacles) {
+        if (checkCollision(*obj, newPos)) {
+            return this->Position;
+        }
     }
 
+    this->Position = newPos;
     return this->Position;
+}
+    
+void BirdObject::Update(float dt) {
+    if (IsJumping) {
+        Position.y += JumpVelocity * dt;
+        JumpVelocity += Gravity * dt;
+
+        if (Position.y <= GroundY) {
+            Position.y = GroundY;
+            IsJumping = false;
+            JumpVelocity = 0.0f;
+            GroundY = 0.0f;
+        }
+    }
+}
+
+void BirdObject::Jump() {
+    IsJumping = true;
+    JumpVelocity = JumpStrength;
+    GroundY = this->Position.y;
+}
+
+bool BirdObject::checkCollision(SceneObject& obj, glm::vec2 pos) {
+    bool collisionX = pos.x + this->Size.x >= obj.Position.x && obj.Position.x + obj.Size.x >= pos.x;
+    bool collisionY = pos.y + this->Size.y >= obj.Position.y && obj.Position.y + obj.Size.y >= pos.y;
+
+    return collisionX && collisionY;
 }
