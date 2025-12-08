@@ -176,6 +176,7 @@
     <Image Include="Resources\Textures\open_eye.png" />
     <Image Include="Resources\Textures\smoke.png" />
     <Image Include="Resources\Textures\standing_leg.png" />
+    <Image Include="Resources\Textures\student.png" />
     <Image Include="Resources\Textures\swirlies.png" />
     <Image Include="Resources\Textures\tent.png" />
     <Image Include="Resources\Textures\tree.png" />

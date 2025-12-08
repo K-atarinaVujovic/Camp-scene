@@ -169,5 +169,8 @@
     <Image Include="Resources\Textures\smoke.png">
       <Filter>Resource Files</Filter>
     </Image>
+    <Image Include="Resources\Textures\student.png">
+      <Filter>Resource Files</Filter>
+    </Image>
   </ItemGroup>
 </Project>

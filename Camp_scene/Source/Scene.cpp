@@ -172,6 +172,9 @@ void Scene::initTextures() {
 
 	// Drop
 	ResourceManager::LoadTexture("Resources/Textures/drop.png", true, "drop");
+
+	// Student
+	ResourceManager::LoadTexture("Resources/Textures/student.png", true, "student");
 }
 
 void Scene::initObjects() {
@@ -233,6 +236,10 @@ void Scene::drawBackgrounds() {
 
 	// Clouds
 	Renderer->DrawSprite(ResourceManager::GetTexture("clouds"), glm::vec2(0.0f, Height - (Height / 8)), glm::vec2(Width, Height / 8), 0.0f, flashNow ? brightOverlay : glm::vec4(1.0f), true, false);
+
+	// Student
+	Renderer->DrawSprite(ResourceManager::GetTexture("student"), glm::vec2(15.0f, Height - 45.0f), glm::vec2(180, 30), 0.0f, glm::vec4(1.0f), false, false);
+
 }
 
 glm::vec2 Scene::getNormalizedSizeWidth(const Texture& tex, float scale)
