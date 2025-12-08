@@ -25,6 +25,9 @@ public:
     bool IsJumping = false;
     bool IsBlinking = false;
     bool IsWalking = false;
+    bool IsInTent = false;
+
+    bool FacingRight = false;
 
     std::vector<Texture> LegFrames;
     float legTimer = 0.0f;

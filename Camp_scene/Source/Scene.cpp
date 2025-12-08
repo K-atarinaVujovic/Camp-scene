@@ -34,12 +34,15 @@ void Scene::Init() {
 
 void Scene::Render() {
 	drawBackgrounds();
-	Bird->Draw(*Renderer);
+	if(!Bird->IsInTent)
+		Bird->Draw(*Renderer);
 	Tent->Draw(*Renderer);
-	SmokeParticles->Draw();
-
+	if(!IsRaining)
+		SmokeParticles->Draw();
 	Fire->Draw(*Renderer);
 	Tree->Draw(*Renderer);
+	if(IsRaining)
+		RainParticles->Draw();
 }
 
 void Scene::ProcessInput(float dt) {
@@ -73,7 +76,48 @@ void Scene::ProcessInput(float dt) {
 void Scene::Update(float dt) {
 	Bird->Update(dt);
 	Fire->Update(dt);
-	SmokeParticles->Update(dt, *Fire);
+
+	if(!IsRaining)
+		SmokeParticles->Update(dt, *Fire);
+
+	if (IsFlashing) {
+		FlashTimer += dt;
+		if (FlashTimer >= 0.2f) { // flash every 0.2s
+			FlashTimer = 0.0f;
+			FlashCount++;
+			if (FlashCount >= MaxFlashes) {
+				IsFlashing = false;
+				StormTimer = 0.0f; // start storm delay
+				IsStorming = true;
+			}
+		}
+	}
+	else if (IsStorming) {
+		StormTimer += dt;
+		if (StormTimer >= StormDelay) {
+			// Start rain
+			IsRaining = true;
+		}
+	}
+
+	// Go in tent
+	if (IsRaining && !Bird->IsInTent) {
+		if (checkCollision(*Bird, *Tent)) {
+			Bird->IsInTent = true;
+		}
+	}
+
+	if (IsRaining) {
+		Bird->IsBlinking = true;
+		RainParticles->Update(dt, glm::vec2(Width, Height));
+		Obstacles.erase(std::remove(Obstacles.begin(), Obstacles.end(), Tent), Obstacles.end());
+		if (Fire->FlameSize.y > 150.0f) {
+			Fire->FlameSize.y -= FireSquishSpeed * dt;
+			if (Fire->FlameSize.y < 150.0f) {
+				Fire->FlameSize.y = 0.0f;
+			}
+		}
+	}
 }
 
 void Scene::DoCollisions() {
@@ -147,7 +191,7 @@ void Scene::initObjects() {
 	// Tent
 	Texture tentTex = ResourceManager::GetTexture("tent");
 	glm::vec2 tentSize = getNormalizedSizeWidth(tentTex, 0.25f);
-	glm::vec2 tentPosition = glm::vec2(screenCenter.x - Width/4 - tentSize.y, Height / 6);
+	glm::vec2 tentPosition = glm::vec2(screenCenter.x - Width/4 - tentSize.x, Height / 6);
 	Tent = new SceneObject(tentPosition, tentSize, tentTex);
 	Obstacles.push_back(Tent);
 
@@ -171,20 +215,24 @@ void Scene::initObjects() {
 
 void Scene::initParticles() {
 	SmokeParticles = new SmokeGenerator(ResourceManager::GetShader("particleShader"), ResourceManager::GetTexture("smoke"), 200);
+	RainParticles = new RainGenerator(ResourceManager::GetShader("particleShader"), ResourceManager::GetTexture("drop"), 200);
 }
 
 void Scene::drawBackgrounds() {
+	glm::vec4 brightOverlay(1.5f, 1.5f, 1.5f, 1.0f);
+	bool flashNow = IsFlashing && (FlashCount % 2 == 1);
+
 	// Grass
 	Renderer->DrawSprite(ResourceManager::GetTexture("grass"), glm::vec2(0.0f), glm::vec2(Width, Height / 2.5), 0.0f, glm::vec4(1.0f), true, true);
 
 	// Swirlies
-	Renderer->DrawSprite(ResourceManager::GetTexture("swirlies"), glm::vec2(0.0f, Height / 2.5), glm::vec2(Width, Height - (Height/2.5)), 0.0f, glm::vec4(1.0f), true, true);
+	Renderer->DrawSprite(ResourceManager::GetTexture("swirlies"), glm::vec2(0.0f, Height / 2.5), glm::vec2(Width, Height - (Height / 2.5)), 0.0f, flashNow ? brightOverlay : glm::vec4(1.0f), true, true);
 
 	// Trees
-	Renderer->DrawSprite(ResourceManager::GetTexture("trees"), glm::vec2(0.0f, Height / 2.5), glm::vec2(Width, Height/2.2), 0.0f, glm::vec4(1.0f), true, false);
-	
+	Renderer->DrawSprite(ResourceManager::GetTexture("trees"), glm::vec2(0.0f, Height / 2.5), glm::vec2(Width, Height / 2.2), 0.0f, glm::vec4(1.0f), true, false);
+
 	// Clouds
-	Renderer->DrawSprite(ResourceManager::GetTexture("clouds"), glm::vec2(0.0f, Height - (Height/8)), glm::vec2(Width, Height/8), 0.0f, glm::vec4(1.0f), true, false);
+	Renderer->DrawSprite(ResourceManager::GetTexture("clouds"), glm::vec2(0.0f, Height - (Height / 8)), glm::vec2(Width, Height / 8), 0.0f, flashNow ? brightOverlay : glm::vec4(1.0f), true, false);
 }
 
 glm::vec2 Scene::getNormalizedSizeWidth(const Texture& tex, float scale)
@@ -205,4 +253,21 @@ glm::vec2 Scene::getNormalizedSizeHeight(const Texture& tex, float scale)
 	float targetWidth = targetHeight / aspect;
 
 	return glm::vec2(targetWidth, targetHeight);
+}
+
+void Scene::OnMouseClick(int button, int action, int mods)
+{
+	if (button == GLFW_MOUSE_BUTTON_LEFT && action == GLFW_PRESS)
+	{
+		if (!IsStorming && !IsFlashing) {
+			IsFlashing = true;
+			FlashTimer = 0.0f;
+			FlashCount = 0;
+			Bird->Jump();
+		}
+	}
+}
+
+void StormCutscene() {
+
 }

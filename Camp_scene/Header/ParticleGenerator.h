@@ -24,9 +24,11 @@ public:
     ParticleGenerator(Shader shader, Texture texture, unsigned int amount, glm::vec2 particleSize);
     virtual void Update(float dt, SceneObject& object, unsigned int newParticles, glm::vec2 offset = glm::vec2(0.0f, 0.0f));
     virtual void Update(float dt, SceneObject& object) {};
+    virtual void Update(float dt, glm::vec2 screenSize) {}
     void Draw();
     virtual void UpdateParticle(Particle& p, float dt) {}
     virtual void RespawnParticle(Particle& particle, SceneObject& object, glm::vec2 offset = glm::vec2(0.0f, 0.0f)) {}
+    virtual void RespawnParticle(Particle& particle, glm::vec2 screenSize, glm::vec2 offset = glm::vec2(0.0f, 0.0f)) {}
     glm::vec2 particleSize;
     std::vector<Particle> particles;
     unsigned int amount;

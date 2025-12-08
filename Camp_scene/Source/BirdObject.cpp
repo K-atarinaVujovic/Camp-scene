@@ -51,6 +51,7 @@ glm::vec2 BirdObject::MoveDown(float dt, std::vector<SceneObject*>& obstacles) {
 }
 
 glm::vec2 BirdObject::MoveLeft(float dt, std::vector<SceneObject*>& obstacles) {
+    FacingRight = false;
     glm::vec2 newPos = this->Position;
     newPos.x -= this->Velocity * dt;
 
@@ -68,6 +69,7 @@ glm::vec2 BirdObject::MoveLeft(float dt, std::vector<SceneObject*>& obstacles) {
 }
 
 glm::vec2 BirdObject::MoveRight(float dt, std::vector<SceneObject*>& obstacles) {
+    FacingRight = true;
     glm::vec2 newPos = this->Position;
     newPos.x += this->Velocity * dt;
 
@@ -131,14 +133,26 @@ void BirdObject::Draw(SpriteRenderer& renderer) {
     Texture openEyeTex = ResourceManager::GetTexture("open_eye");
     Texture closedEyeTex = ResourceManager::GetTexture("closed_eye");
 
-    renderer.DrawSprite(LegFrames[currentLeg], this->Position, this->Size);
-    renderer.DrawSprite(bodyTex, this->Position, this->Size);
+    glm::vec2 flipScale = FacingRight ? glm::vec2(-1.0f, 1.0f)
+        : glm::vec2(1.0f, 1.0f);
+
+    glm::vec2 drawPos = this->Position;
+    if (FacingRight)
+        drawPos.x += this->Size.x;
+
+    renderer.DrawSprite(LegFrames[currentLeg], drawPos, this->Size, 0.0f, glm::vec4(1.0f),
+        false, false, flipScale);
+
+    renderer.DrawSprite(bodyTex, drawPos, this->Size, 0.0f, glm::vec4(1.0f),
+        false, false, flipScale);
+
     if (IsBlinking) {
-        renderer.DrawSprite(closedEyeTex, this->Position, this->Size);
+        renderer.DrawSprite(closedEyeTex, drawPos, this->Size, 0.0f, glm::vec4(1.0f),
+            false, false, flipScale);
     }
     else {
-        renderer.DrawSprite(openEyeTex, this->Position, this->Size);
-
+        renderer.DrawSprite(openEyeTex, drawPos, this->Size, 0.0f, glm::vec4(1.0f),
+            false, false, flipScale);
     }
 }
 

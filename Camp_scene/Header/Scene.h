@@ -15,6 +15,7 @@
 #include "../Header/FireObject.h"
 #include "../Header/ParticleGenerator.h"
 #include "../Header/SmokeGenerator.h"
+#include "../Header/RainGenerator.h"
 
 enum SceneState {
 };
@@ -22,6 +23,19 @@ enum SceneState {
 class Scene
 {
 public:
+    bool IsStorming = false;
+    bool IsRaining = false;
+
+    bool IsFlashing = false;
+    float FlashTimer = 0.0f;
+    int FlashCount = 0;
+    const int MaxFlashes = 8;
+    float StormDelay = 3.0f;
+    float StormTimer = 0.0f;
+
+    const float FireSquishFactor = 0.0f;
+    const float FireSquishSpeed = 25.0f;
+
     std::vector<SceneObject*> Obstacles;
     bool *Keys;
     unsigned int Width, Height;
@@ -32,7 +46,8 @@ public:
     void Update(float dt);
     void Render();
     void DoCollisions();
-
+    void OnMouseClick(int button, int action, int mods);
+    void StormCutscene();
 private:
     void initShaders();
     void initTextures();

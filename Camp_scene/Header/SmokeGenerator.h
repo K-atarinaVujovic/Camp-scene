@@ -21,6 +21,9 @@ public:
     void Update(float dt, SceneObject& object) override;
     void UpdateParticle(Particle& p, float dt) override;
     void RespawnParticle(Particle& p, SceneObject& object, glm::vec2 offset = glm::vec2(0.0f, 0.0f)) override;
+private:
+    float spawnTimer = 0.0f;
+    float spawnInterval = 3.5f;
 };
 
 #endif

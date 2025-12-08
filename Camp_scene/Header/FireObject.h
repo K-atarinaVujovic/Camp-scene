@@ -17,7 +17,7 @@ class FireObject : public SceneObject
 {
 public:
     std::vector<Texture> flameFrames;
-
+    glm::vec2 FlameSize;
     bool SendingSmoke = false;
 
     FireObject();

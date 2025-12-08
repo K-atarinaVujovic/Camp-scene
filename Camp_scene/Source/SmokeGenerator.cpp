@@ -1,7 +1,6 @@
 #include "../Header/SmokeGenerator.h"
 
-float spawnTimer = 0.0f;     
-float spawnInterval = 3.5f;
+
 
 SmokeGenerator::SmokeGenerator(Shader shader, Texture texture, unsigned int amount)
 	: ParticleGenerator(shader, texture, amount, glm::vec2(150.0f)) {

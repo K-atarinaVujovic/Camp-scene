@@ -10,7 +10,7 @@ SpriteRenderer::~SpriteRenderer() {
 }
 
 
-void SpriteRenderer::DrawSprite(Texture& texture, glm::vec2 position, glm::vec2 size, float rotate, glm::vec4 color, bool repeatX, bool repeatY) {
+void SpriteRenderer::DrawSprite(Texture& texture, glm::vec2 position, glm::vec2 size, float rotate, glm::vec4 color, bool repeatX, bool repeatY, glm::vec2 scale) {
 	this->shader.Use();
 	glm::mat4 model = glm::mat4(1.0f);
 
@@ -23,7 +23,7 @@ void SpriteRenderer::DrawSprite(Texture& texture, glm::vec2 position, glm::vec2 
 	model = glm::translate(model, glm::vec3(-0.5f * size.x, -0.5f * size.y, 0.0f));
 
 	// Scale
-	model = glm::scale(model, glm::vec3(size, 1.0f));
+	model = glm::scale(model, glm::vec3(scale.x * size.x, scale.y * size.y, 1.0f));
 
 	this->shader.SetMatrix4("model", model);
 	this->shader.SetVector4f("spriteColor", color);
@@ -32,13 +32,13 @@ void SpriteRenderer::DrawSprite(Texture& texture, glm::vec2 position, glm::vec2 
 	texture.Bind();
 
 	glm::vec2 repeatScale = glm::vec2(1.0f);
-	glm::vec2 scale = size / glm::vec2(texture.TextureWidth, texture.TextureHeight);
+	glm::vec2 texScale = size / glm::vec2(texture.TextureWidth, texture.TextureHeight);
 
 	if (repeatX) {
-		repeatScale.x = scale.x;
+		repeatScale.x = texScale.x;
 	}
 	if (repeatY) {
-		repeatScale.y = scale.y;
+		repeatScale.y = texScale.y;
 	}
 
 	this->shader.SetVector2f("repeatScale", repeatScale);

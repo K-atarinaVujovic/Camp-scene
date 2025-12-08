@@ -60,6 +60,16 @@ int main()
     Scene scene(screenWidth, screenHeight, Keys);
     scene.Init();
 
+    glfwSetWindowUserPointer(window, &scene);
+
+    // Set GLFW mouse callback
+    glfwSetMouseButtonCallback(window, [](GLFWwindow* window, int button, int action, int mods)
+        {
+            // Retrieve your scene pointer stored as user pointer
+            Scene* scene = static_cast<Scene*>(glfwGetWindowUserPointer(window));
+            if (scene) scene->OnMouseClick(button, action, mods);
+        });
+
     // Using alpha channel
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);

@@ -12,6 +12,7 @@ FireObject::FireObject()
 
 FireObject::FireObject(glm::vec2 pos, glm::vec2 size, std::vector<Texture> textures)
     : SceneObject(pos, size, textures[0], 0.0f), flameFrames(textures) {
+    FlameSize = size;
 }
 
 void FireObject::Update(float dt) {
@@ -27,7 +28,7 @@ void FireObject::Draw(SpriteRenderer& renderer) {
     Texture logsTex = ResourceManager::GetTexture("logs");
 
     renderer.DrawSprite(logsTex, this->Position, this->Size);
-    renderer.DrawSprite(this->Sprite, this->Position, this->Size);
+    renderer.DrawSprite(this->Sprite, this->Position, this->FlameSize);
 }
 
 void FireObject::SendSmoke() {
