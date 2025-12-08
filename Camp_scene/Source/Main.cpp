@@ -82,6 +82,8 @@ int main()
     // Loop
     while (!glfwWindowShouldClose(window))
     {
+        double initFrameTime = glfwGetTime();
+
         if (Keys[GLFW_KEY_ESCAPE]) {
             glfwTerminate();
             return 0;
@@ -105,6 +107,8 @@ int main()
         scene.Render();
         glfwSwapBuffers(window);
         glfwPollEvents();
+
+        while (glfwGetTime() - initFrameTime < 1 / 75.0) {}
     }
 
     glfwDestroyWindow(window);
