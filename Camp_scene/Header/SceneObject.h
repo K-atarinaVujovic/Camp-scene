@@ -13,13 +13,13 @@ class SceneObject
 public:
     glm::vec2 Position, Size;
     float Velocity;
-    glm::vec3 Color;
+    glm::vec4 Color;
     float Rotation;
     bool IsSolid;
     bool Destroyed;
     Texture Sprite;
     SceneObject();
-    SceneObject(glm::vec2 pos, glm::vec2 size, Texture sprite, float velocity = 0, glm::vec3 color = glm::vec3(1.0f));
+    SceneObject(glm::vec2 pos, glm::vec2 size, Texture sprite, float velocity = 0, glm::vec4 color = glm::vec4(1.0f));
     virtual void Draw(SpriteRenderer& renderer);
 };
 

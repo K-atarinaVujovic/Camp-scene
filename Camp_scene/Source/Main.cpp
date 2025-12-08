@@ -7,7 +7,11 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
-bool Keys[1024]; // or in your Scene
+#define STB_IMAGE_IMPLEMENTATION
+#include "../Header/stb_image.h"
+
+bool Keys[1024];
+GLFWcursor* cursor;
 
 void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods)
 {
@@ -28,8 +32,8 @@ int main()
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-    int screenWidth;
-    int screenHeight;
+    int screenWidth = 800;
+    int screenHeight = 800;
 
     // Fullscreen info
     GLFWmonitor* monitor = glfwGetPrimaryMonitor();
@@ -37,11 +41,17 @@ int main()
     screenWidth = mode->width;
     screenHeight = mode->height;
 
+    // Create window
     GLFWwindow* window = glfwCreateWindow(screenWidth, screenHeight, "Camp_scene", monitor, NULL);
     if (window == NULL) return endProgram("Prozor nije uspeo da se kreira.");
     glfwMakeContextCurrent(window);
 
+    // Callbacks
     glfwSetKeyCallback(window, key_callback);
+
+    // Cursor
+    cursor = loadImageToCursor("Resources/Textures/cursor.png");
+    glfwSetCursor(window, cursor);
 
     // Init glew
     if (glewInit() != GLEW_OK) return endProgram("GLEW nije uspeo da se inicijalizuje.");

@@ -12,6 +12,9 @@
 #include "../Header/ResourceManager.h"
 #include "../Header/SceneObject.h"
 #include "../Header/BirdObject.h"
+#include "../Header/FireObject.h"
+#include "../Header/ParticleGenerator.h"
+#include "../Header/SmokeGenerator.h"
 
 enum SceneState {
 };
@@ -34,8 +37,11 @@ private:
     void initShaders();
     void initTextures();
     void initObjects();
-    void initBackgrounds();
+    void initParticles();
+    void drawBackgrounds();
     bool checkCollision(SceneObject& bird, SceneObject& so);
+    glm::vec2 getNormalizedSizeWidth(const Texture& tex, float scale);
+    glm::vec2 getNormalizedSizeHeight(const Texture& tex, float scale);
 };
 
 #endif

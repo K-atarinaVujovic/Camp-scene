@@ -1,26 +1,28 @@
 #include "../Header/BirdObject.h"
 
-// Both textures here?
-
-bool IsJumping = false;
 float JumpVelocity = 0.0f;
-float Gravity = -500.0f;
+float Gravity = -5000.0f;
 float GroundY = 0.0f;
-float JumpStrength = 300.0f;
+float JumpStrength = 1000.0f;
 
-
+float blinkTimer = 0.0f;
+float blinkDuration = 0.08f;
 
 BirdObject::BirdObject()
     : SceneObject(){
 }
 
-BirdObject::BirdObject(glm::vec2 pos, glm::vec2 size, float velocity, Texture sprite)
-    : SceneObject(pos, size, sprite, velocity) {
+BirdObject::BirdObject(glm::vec2 pos, glm::vec2 size, float velocity, Texture tex)
+    : SceneObject(pos, size, tex, velocity) {
+    LegFrames.push_back(ResourceManager::GetTexture("walking_leg"));
+    LegFrames.push_back(ResourceManager::GetTexture("standing_leg"));
 }
 
 glm::vec2 BirdObject::MoveUp(float dt, std::vector<SceneObject*>& obstacles) {
     glm::vec2 newPos = this->Position;
     newPos.y += this->Velocity * dt;
+
+    if (newPos.y + 20.0f > WalkingArea.MaxY) newPos.y = WalkingArea.MaxY - 20.0f;
 
     for (auto& obj : obstacles) {
         if (checkCollision(*obj, newPos)) {
@@ -36,6 +38,8 @@ glm::vec2 BirdObject::MoveDown(float dt, std::vector<SceneObject*>& obstacles) {
     glm::vec2 newPos = this->Position;
     newPos.y -= this->Velocity * dt;
 
+    if (newPos.y < WalkingArea.MinY) newPos.y = WalkingArea.MinY;
+
     for (auto& obj : obstacles) {
         if (checkCollision(*obj, newPos)) {
             return this->Position;
@@ -50,6 +54,9 @@ glm::vec2 BirdObject::MoveLeft(float dt, std::vector<SceneObject*>& obstacles) {
     glm::vec2 newPos = this->Position;
     newPos.x -= this->Velocity * dt;
 
+    if (newPos.x < WalkingArea.MinX) newPos.x = WalkingArea.MinX;
+
+
     for (auto& obj : obstacles) {
         if (checkCollision(*obj, newPos)) {
             return this->Position;
@@ -63,6 +70,8 @@ glm::vec2 BirdObject::MoveLeft(float dt, std::vector<SceneObject*>& obstacles) {
 glm::vec2 BirdObject::MoveRight(float dt, std::vector<SceneObject*>& obstacles) {
     glm::vec2 newPos = this->Position;
     newPos.x += this->Velocity * dt;
+
+    if (newPos.x + Size.x > WalkingArea.MaxX) newPos.x = WalkingArea.MaxX - Size.x;
 
     for (auto& obj : obstacles) {
         if (checkCollision(*obj, newPos)) {
@@ -86,12 +95,51 @@ void BirdObject::Update(float dt) {
             GroundY = 0.0f;
         }
     }
+
+    if (IsBlinking) {
+        blinkTimer += dt;
+        if (blinkTimer >= blinkDuration) {
+            IsBlinking = false;
+        }
+    }
+
+    if (IsWalking) {
+        legTimer += dt;
+        if (legTimer >= legInterval) {
+            legTimer = 0.0f;
+            currentLeg = (currentLeg + 1) % LegFrames.size();
+        }
+    }
+    else {
+        currentLeg = 1;
+    }
 }
 
 void BirdObject::Jump() {
     IsJumping = true;
     JumpVelocity = JumpStrength;
     GroundY = this->Position.y;
+}
+
+void BirdObject::Blink() {
+    IsBlinking = true;
+    blinkTimer = 0.0f;
+}
+
+void BirdObject::Draw(SpriteRenderer& renderer) {
+    Texture bodyTex = ResourceManager::GetTexture("bird");
+    Texture openEyeTex = ResourceManager::GetTexture("open_eye");
+    Texture closedEyeTex = ResourceManager::GetTexture("closed_eye");
+
+    renderer.DrawSprite(LegFrames[currentLeg], this->Position, this->Size);
+    renderer.DrawSprite(bodyTex, this->Position, this->Size);
+    if (IsBlinking) {
+        renderer.DrawSprite(closedEyeTex, this->Position, this->Size);
+    }
+    else {
+        renderer.DrawSprite(openEyeTex, this->Position, this->Size);
+
+    }
 }
 
 bool BirdObject::checkCollision(SceneObject& obj, glm::vec2 pos) {

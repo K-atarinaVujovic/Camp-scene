@@ -126,21 +126,29 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Source\BirdObject.cpp" />
+    <ClCompile Include="Source\FireObject.cpp" />
     <ClCompile Include="Source\Main.cpp" />
+    <ClCompile Include="Source\ParticleGenerator.cpp" />
     <ClCompile Include="Source\ResourceManager.cpp" />
     <ClCompile Include="Source\Scene.cpp" />
     <ClCompile Include="Source\SceneObject.cpp" />
     <ClCompile Include="Source\Shader.cpp" />
+    <ClCompile Include="Source\SmokeGenerator.cpp" />
+    <ClCompile Include="Source\SmokeObject.cpp" />
     <ClCompile Include="Source\SpriteRenderer.cpp" />
     <ClCompile Include="Source\Texture.cpp" />
     <ClCompile Include="Source\Util.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Header\BirdObject.h" />
+    <ClInclude Include="Header\FireObject.h" />
+    <ClInclude Include="Header\ParticleGenerator.h" />
     <ClInclude Include="Header\ResourceManager.h" />
     <ClInclude Include="Header\Scene.h" />
     <ClInclude Include="Header\SceneObject.h" />
     <ClInclude Include="Header\Shader.h" />
+    <ClInclude Include="Header\SmokeGenerator.h" />
+    <ClInclude Include="Header\SmokeObject.h" />
     <ClInclude Include="Header\SpriteRenderer.h" />
     <ClInclude Include="Header\stb_image.h" />
     <ClInclude Include="Header\Texture.h" />
@@ -150,9 +158,27 @@
     <None Include="packages.config" />
     <None Include="Shaders\basic.frag" />
     <None Include="Shaders\basic.vert" />
+    <None Include="Shaders\particle.frag" />
+    <None Include="Shaders\particle.vert" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="Resources\Textures\ntp.JPG" />
+    <Image Include="Resources\Textures\bird.png" />
+    <Image Include="Resources\Textures\closed_eye.png" />
+    <Image Include="Resources\Textures\clouds.png" />
+    <Image Include="Resources\Textures\drop.png" />
+    <Image Include="Resources\Textures\flame1.png" />
+    <Image Include="Resources\Textures\flame2.png" />
+    <Image Include="Resources\Textures\flame3.png" />
+    <Image Include="Resources\Textures\grass.png" />
+    <Image Include="Resources\Textures\logs.png" />
+    <Image Include="Resources\Textures\open_eye.png" />
+    <Image Include="Resources\Textures\smoke.png" />
+    <Image Include="Resources\Textures\standing_leg.png" />
+    <Image Include="Resources\Textures\swirlies.png" />
+    <Image Include="Resources\Textures\tent.png" />
+    <Image Include="Resources\Textures\tree.png" />
+    <Image Include="Resources\Textures\trees.png" />
+    <Image Include="Resources\Textures\walking_leg.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

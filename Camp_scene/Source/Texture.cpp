@@ -1,5 +1,3 @@
-#define STB_IMAGE_IMPLEMENTATION
-#include "../Header/stb_image.h"
 
 #include "../Header/Texture.h"
 
@@ -26,8 +24,6 @@ void Texture::Generate(const char* filePath) {
 }
 
 void Texture::loadImageToTexture(const char* filePath) {
-    int TextureWidth;
-    int TextureHeight;
     int TextureChannels;
     stbi_set_flip_vertically_on_load(true);
     unsigned char* ImageData = stbi_load(filePath, &TextureWidth, &TextureHeight, &TextureChannels, 0);
